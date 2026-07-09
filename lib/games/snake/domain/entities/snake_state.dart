@@ -49,6 +49,18 @@ class SnakeEntity {
     required this.isAlive,
   });
 
+  SnakeEntity copyWith({
+    List<GridPosition>? body,
+    SnakeDirection? direction,
+    bool? isAlive,
+  }) {
+    return SnakeEntity(
+      body: body ?? List.from(this.body),
+      direction: direction ?? this.direction,
+      isAlive: isAlive ?? this.isAlive,
+    );
+  }
+
   Map<String, dynamic> toJson() => {
         'body': body.map((pos) => pos.toJson()).toList(),
         'direction': direction.name,
@@ -113,19 +125,38 @@ class SnakeGameState {
   GridPosition food;
   int score;
   final int boardSize;
+  final bool isPlaying;
 
   SnakeGameState({
     required this.snake,
     required this.food,
     required this.score,
     required this.boardSize,
+    this.isPlaying = false,
   });
+
+  SnakeGameState copyWith({
+    SnakeEntity? snake,
+    GridPosition? food,
+    int? score,
+    int? boardSize,
+    bool? isPlaying,
+  }) {
+    return SnakeGameState(
+      snake: snake ?? this.snake.copyWith(),
+      food: food ?? this.food,
+      score: score ?? this.score,
+      boardSize: boardSize ?? this.boardSize,
+      isPlaying: isPlaying ?? this.isPlaying,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'snake': snake.toJson(),
         'food': food.toJson(),
         'score': score,
         'boardSize': boardSize,
+        'isPlaying': isPlaying,
       };
 
   factory SnakeGameState.fromJson(Map<String, dynamic> json) {
@@ -134,6 +165,7 @@ class SnakeGameState {
       food: GridPosition.fromJson(json['food'] as Map<String, dynamic>),
       score: json['score'] as int,
       boardSize: json['boardSize'] as int,
+      isPlaying: json['isPlaying'] as bool? ?? false,
     );
   }
 }

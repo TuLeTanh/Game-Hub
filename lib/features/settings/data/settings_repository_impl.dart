@@ -5,6 +5,7 @@ import '../../../core/storage/app_database.dart';
 import '../../../infrastructure/database/save_repository_impl.dart';
 import '../../settings/domain/entities/user_settings.dart';
 import '../../settings/domain/repositories/settings_repository.dart';
+import 'settings_storage_helper.dart';
 
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
   final db = ref.watch(appDatabaseProvider);
@@ -18,6 +19,12 @@ class SettingsRepositoryImpl implements SettingsRepository {
 
   @override
   Future<UserSettings> loadSettings() async {
+    // Thử load từ localStorage trước (cho môi trường Web)
+    final saved = await loadFromStorage();
+    if (saved != null) {
+      return saved;
+    }
+
     try {
       final mutedRow = await (db.select(db.settings)..where((tbl) => tbl.key.equals('isMuted'))).getSingleOrNull();
       final hapticRow = await (db.select(db.settings)..where((tbl) => tbl.key.equals('isHaptic'))).getSingleOrNull();
@@ -52,14 +59,21 @@ class SettingsRepositoryImpl implements SettingsRepository {
 
   @override
   Future<void> saveSettings(UserSettings settings) async {
-    await db.into(db.settings).insertOnConflictUpdate(
-      SettingsCompanion.insert(key: 'isMuted', value: settings.isMuted.toString()),
-    );
-    await db.into(db.settings).insertOnConflictUpdate(
-      SettingsCompanion.insert(key: 'isHaptic', value: settings.isHapticEnabled.toString()),
-    );
-    await db.into(db.settings).insertOnConflictUpdate(
-      SettingsCompanion.insert(key: 'theme', value: settings.selectedTheme),
-    );
+    // Lưu vào localStorage trước (cho môi trường Web)
+    await saveToStorage(settings);
+
+    try {
+      await db.into(db.settings).insertOnConflictUpdate(
+        SettingsCompanion.insert(key: 'isMuted', value: settings.isMuted.toString()),
+      );
+      await db.into(db.settings).insertOnConflictUpdate(
+        SettingsCompanion.insert(key: 'isHaptic', value: settings.isHapticEnabled.toString()),
+      );
+      await db.into(db.settings).insertOnConflictUpdate(
+        SettingsCompanion.insert(key: 'theme', value: settings.selectedTheme),
+      );
+    } catch (e, stack) {
+      debugPrint('SETTINGS SAVE DB ERROR: $e\n$stack');
+    }
   }
 }

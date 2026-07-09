@@ -17,7 +17,7 @@ class CaroViewModel extends _$CaroViewModel {
   @override
   CaroGameState build(GameContext context) {
     _context = context;
-    _useCase = PlayCaroUseCase(boardSize: 15);
+    _useCase = PlayCaroUseCase(boardSize: 200);
     _gameStartTime = DateTime.now();
 
     // Nạp lại trạng thái nếu có save cũ dở dang
@@ -26,7 +26,7 @@ class CaroViewModel extends _$CaroViewModel {
   }
 
   Future<void> _initGame() async {
-    final saved = await _context.storage.loadGameState('caro_save_state');
+    final saved = await _context.storage.loadGameState(_context.gameId);
     if (saved != null) {
       _useCase.resumeGame(CaroGameState.fromJson(saved.state));
       state = _useCase.state;
@@ -42,7 +42,7 @@ class CaroViewModel extends _$CaroViewModel {
 
     if (!finished) {
       // Auto Save ván cờ sau mỗi nước đi
-      _context.storage.saveGameState('caro_save_state', _useCase.state.toJson());
+      _context.storage.saveGameState(_context.gameId, _useCase.state.toJson());
     } else {
       _handleGameOver();
     }
@@ -53,10 +53,10 @@ class CaroViewModel extends _$CaroViewModel {
     _accumulatedDurationSeconds = 0;
     _gameStartTime = DateTime.now();
 
-    _useCase.startNewGame(boardSize: 15);
+    _useCase.startNewGame(boardSize: 200);
     state = _useCase.state;
 
-    _context.storage.clearGameState('caro_save_state');
+    _context.storage.clearGameState(_context.gameId);
   }
 
   /// Tạm dừng game
@@ -65,7 +65,7 @@ class CaroViewModel extends _$CaroViewModel {
       _accumulatedDurationSeconds += DateTime.now().difference(_gameStartTime!).inMilliseconds / 1000.0;
       _gameStartTime = null;
     }
-    _context.storage.saveGameState('caro_save_state', _useCase.state.toJson());
+    _context.storage.saveGameState(_context.gameId, _useCase.state.toJson());
   }
 
   /// Chơi tiếp game
@@ -92,6 +92,6 @@ class CaroViewModel extends _$CaroViewModel {
     );
 
     // 2. Xóa trạng thái lưu trữ ván cờ hiện tại
-    _context.storage.clearGameState('caro_save_state');
+    _context.storage.clearGameState(_context.gameId);
   }
 }

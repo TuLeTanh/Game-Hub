@@ -21,16 +21,16 @@ class SnakeViewModel extends _$SnakeViewModel {
     _context = context;
     _useCase = PlaySnakeUseCase(boardSize: 15);
     
-    // Đọc lưu cờ cũ từ database drift
+    // Đọc lưu cờ cũ từ database drift bằng gameId động
     _initGame();
     return _useCase.state;
   }
 
   Future<void> _initGame() async {
-    final saved = await _context.storage.loadGameState('snake_save_state');
+    final saved = await _context.storage.loadGameState(_context.gameId);
     if (saved != null) {
       _useCase.resumeGame(SnakeGameState.fromJson(saved.state));
-      state = _useCase.state;
+      state = _useCase.state.copyWith(isPlaying: false);
     }
   }
 
@@ -40,6 +40,7 @@ class SnakeViewModel extends _$SnakeViewModel {
       _timer = Timer.periodic(const Duration(milliseconds: 300), (_) {
         _tick();
       });
+      state = _useCase.state.copyWith(isPlaying: true);
     }
   }
 
@@ -52,8 +53,9 @@ class SnakeViewModel extends _$SnakeViewModel {
       _gameStartTime = null;
     }
 
-    // Tự động lưu Save Game (Auto Save) xuống SQLite qua drift
-    _context.storage.saveGameState('snake_save_state', _useCase.state.toJson());
+    state = _useCase.state.copyWith(isPlaying: false);
+    // Tự động lưu Save Game (Auto Save) xuống SQLite qua drift bằng gameId động
+    _context.storage.saveGameState(_context.gameId, state.toJson());
   }
 
   void restartGame() {
@@ -63,21 +65,21 @@ class SnakeViewModel extends _$SnakeViewModel {
     _gameStartTime = null;
 
     _useCase.startNewGame(boardSize: 15);
-    state = _useCase.state;
+    state = _useCase.state.copyWith(isPlaying: false);
 
-    // Xóa save cũ đi
-    _context.storage.clearGameState('snake_save_state');
+    // Xóa save cũ đi bằng gameId động
+    _context.storage.clearGameState(_context.gameId);
     startGame();
   }
 
   void changeDirection(SnakeDirection newDir) {
     _useCase.changeDirection(newDir);
-    state = _useCase.state;
+    state = _useCase.state.copyWith(isPlaying: _timer != null);
   }
 
   void _tick() {
     final ateFood = _useCase.step();
-    state = _useCase.state;
+    state = _useCase.state.copyWith(isPlaying: _timer != null);
 
     // Nhận diện rắn chết
     if (!_useCase.state.snake.isAlive) {
@@ -106,7 +108,8 @@ class SnakeViewModel extends _$SnakeViewModel {
       ),
     );
 
-    // 2. Xoá trạng thái Save Game dở dang
-    _context.storage.clearGameState('snake_save_state');
+    state = _useCase.state.copyWith(isPlaying: false);
+    // 2. Xoá trạng thái Save Game dở dang bằng gameId động
+    _context.storage.clearGameState(_context.gameId);
   }
 }

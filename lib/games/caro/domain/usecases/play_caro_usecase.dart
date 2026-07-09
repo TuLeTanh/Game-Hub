@@ -25,6 +25,7 @@ class PlayCaroUseCase {
       winner: null,
       winningLine: [],
       boardSize: boardSize,
+      moveCount: 0,
     );
   }
 
@@ -35,6 +36,7 @@ class PlayCaroUseCase {
 
     // Đi quân cờ
     state.board[y][x] = state.activeTurn;
+    final nextMoveCount = state.moveCount + 1;
 
     // Kiểm tra thắng
     final winLine = _checkWin(x, y, state.activeTurn);
@@ -45,18 +47,20 @@ class PlayCaroUseCase {
         winner: state.activeTurn,
         winningLine: winLine,
         boardSize: state.boardSize,
+        moveCount: nextMoveCount,
       );
       return true;
     }
 
-    // Kiểm tra hòa
-    if (_checkDraw()) {
+    // Kiểm tra hòa: tổng số ô đã đánh bằng kích thước tối đa của bàn cờ
+    if (nextMoveCount == state.boardSize * state.boardSize) {
       state = CaroGameState(
         board: state.board,
         activeTurn: state.activeTurn,
         winner: 'draw',
         winningLine: [],
         boardSize: state.boardSize,
+        moveCount: nextMoveCount,
       );
       return true;
     }
@@ -69,6 +73,7 @@ class PlayCaroUseCase {
       winner: null,
       winningLine: [],
       boardSize: state.boardSize,
+      moveCount: nextMoveCount,
     );
     return false;
   }
@@ -101,15 +106,6 @@ class PlayCaroUseCase {
       }
     }
     return null;
-  }
-
-  bool _checkDraw() {
-    for (final row in state.board) {
-      for (final cell in row) {
-        if (cell == null) return false;
-      }
-    }
-    return true;
   }
 }
 

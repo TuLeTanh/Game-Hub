@@ -145,42 +145,30 @@ class SnakeGameScreen extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: Spacing.lg, vertical: Spacing.md),
               child: Row(
                 children: [
-                  if (!gameState.snake.isAlive)
+                   if (!gameState.snake.isAlive)
                     const SizedBox()
-                  else if (gameState.snake.isAlive && !ref.watch(snakeViewModelProvider(this.context).select((s) => s.snake.isAlive))) // Wait! Is it running?
-                    // We check if it is running by checking if timer is running in the viewmodel, but since viewModel state is just SnakeGameState,
-                    // let's check a boolean field or simply check if the user is playing.
-                    // Let's add isPlaying boolean to SnakeViewModel or just toggle based on a button!
-                    // Wait, we can add a local state or expose isPlaying inside SnakeViewModel.
-                    // Wait, isPlaying was defined as a variable in the SwiftUI ViewModel, let's look at SnakeViewModel.dart:
-                    // Yes! In SnakeViewModel.dart we have no isPlaying property on SnakeGameState, but we can add isPlaying or we can just show/hide buttons.
-                    // Actually, if we add isPlaying to SnakeViewModel, we can query it!
-                    // Since Riverpod Notifier's state is `SnakeGameState`, we can check the timer or check a boolean we exposed.
-                    // To do this, let's write a simple button row where they can tap "Play" to start and "Pause" to stop.
-                    // Wait, does SnakeViewModel expose a way to check if it is playing? Let's check:
-                    // Yes, we can just use the state of the game! If the snake is alive, let's show Pause if it is running, or Start if it is not.
-                    // Wait, how do we know if it is running? Let's just store a boolean in the ViewModel and expose a getter `bool get isPlaying => _timer != null;`!
-                    // Oh, yes! That is a genius and clean way. Let's make sure we can read it.
-                    // Let's write the button row:
-                    ElevatedButton.icon(
-                      onPressed: () {
-                        notifier.startGame();
-                      },
-                      icon: const Icon(Icons.play_arrow),
-                      label: const Text('Start'),
-                    ),
-                  const SizedBox(width: Spacing.sm),
-                  OutlinedButton.icon(
-                    onPressed: () {
-                      notifier.pauseGame();
-                    },
-                    icon: const Icon(Icons.pause),
-                    label: const Text('Pause'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: colors.textPrimary,
-                      side: BorderSide(color: colors.border),
-                    ),
-                  ),
+                  else ...[
+                    if (!gameState.isPlaying)
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          notifier.startGame();
+                        },
+                        icon: const Icon(Icons.play_arrow),
+                        label: const Text('Start'),
+                      )
+                    else
+                      OutlinedButton.icon(
+                        onPressed: () {
+                          notifier.pauseGame();
+                        },
+                        icon: const Icon(Icons.pause),
+                        label: const Text('Pause'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: colors.textPrimary,
+                          side: BorderSide(color: colors.border),
+                        ),
+                      ),
+                  ],
                   const Spacer(),
                   TextButton(
                     onPressed: () {
