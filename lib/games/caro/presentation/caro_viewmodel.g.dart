@@ -6,7 +6,7 @@ part of 'caro_viewmodel.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$caroViewModelHash() => r'11b350c556068e90c4ca695e200bfa50d4d41cde';
+String _$caroViewModelHash() => r'2b65abda6b639e60b89577d23c0ae96311a97f83';
 
 /// Copied from Dart SDK
 class _SystemHash {

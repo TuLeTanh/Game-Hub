@@ -5,6 +5,7 @@ import '../core/theme/design_tokens.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/statistics/presentation/statistics_screen.dart';
 import 'game_launcher_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -27,6 +28,10 @@ final goRouter = GoRouter(
         GoRoute(
           path: '/library',
           builder: (context, state) => const LibraryScreen(),
+        ),
+        GoRoute(
+          path: '/statistics',
+          builder: (context, state) => const StatisticsScreen(),
         ),
         GoRoute(
           path: '/settings',
@@ -64,8 +69,10 @@ class MainTabScaffold extends StatelessWidget {
     int selectedIndex = 0;
     if (location.startsWith('/library')) {
       selectedIndex = 1;
-    } else if (location.startsWith('/settings')) {
+    } else if (location.startsWith('/statistics')) {
       selectedIndex = 2;
+    } else if (location.startsWith('/settings')) {
+      selectedIndex = 3;
     }
 
     return Scaffold(
@@ -81,6 +88,9 @@ class MainTabScaffold extends StatelessWidget {
               context.go('/library');
               break;
             case 2:
+              context.go('/statistics');
+              break;
+            case 3:
               context.go('/settings');
               break;
           }
@@ -97,6 +107,11 @@ class MainTabScaffold extends StatelessWidget {
             icon: Icon(Icons.sports_esports_outlined),
             selectedIcon: Icon(Icons.sports_esports),
             label: 'Library',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.bar_chart_outlined),
+            selectedIcon: Icon(Icons.bar_chart),
+            label: 'Stats',
           ),
           NavigationDestination(
             icon: Icon(Icons.settings_outlined),

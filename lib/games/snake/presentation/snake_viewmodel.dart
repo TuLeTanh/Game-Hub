@@ -108,6 +108,7 @@ class SnakeViewModel extends _$SnakeViewModel {
     _context.audio.play(SoundEffect.gameOver);
 
     // 1. Phát sự kiện kết thúc ván đấu qua Event Bus để platform lưu trữ thống kê
+    print('DEBUG: Snake GameFinishedEvent fired. gameId: ${_context.gameId}, score: ${_useCase.state.score}, duration: $duration');
     _context.eventBus.fire(
       GameFinishedEvent(
         gameId: _context.gameId,

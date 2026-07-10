@@ -27,7 +27,7 @@ class HomeRepositoryImpl implements HomeRepository {
     
     return saves.map((record) {
       final meta = _gameMetadata[record.gameId] ?? (record.gameId, 'gamecontroller');
-      final score = record.state['score'] as int? ?? 0;
+      final score = record.state['score'] as int? ?? record.state['moveCount'] as int? ?? 0;
       
       return ContinuePlayingGame(
         id: record.gameId,

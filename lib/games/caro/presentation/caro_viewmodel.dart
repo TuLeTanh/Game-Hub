@@ -88,10 +88,12 @@ class CaroViewModel extends _$CaroViewModel {
     final duration = Duration(milliseconds: (_accumulatedDurationSeconds * 1000).toInt());
 
     // 1. Gửi sự kiện kết thúc ván chơi qua Event Bus để platform ghi nhận
+    final score = state.winner == 'X' ? 100 : (state.winner == 'O' ? 50 : 0);
+    print('DEBUG: Caro GameFinishedEvent fired. gameId: ${_context.gameId}, score: $score, duration: $duration');
     _context.eventBus.fire(
       GameFinishedEvent(
         gameId: _context.gameId,
-        score: state.winner == 'X' ? 100 : (state.winner == 'O' ? 50 : 0),
+        score: score,
         duration: duration,
         finishedAt: DateTime.now(),
       ),
