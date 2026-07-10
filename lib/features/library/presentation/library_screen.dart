@@ -91,7 +91,7 @@ class LibraryScreen extends ConsumerWidget {
                                           borderRadius: AppRadius.sm,
                                         ),
                                         child: Icon(
-                                          game.icon == 'grid'
+                                          game.icon == 'grid' || game.icon == 'grid_on'
                                               ? Icons.grid_on
                                               : Icons.sports_esports,
                                           color: isInstalled

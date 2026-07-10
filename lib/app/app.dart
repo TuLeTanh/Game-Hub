@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/theme/design_tokens.dart';
 import '../features/settings/presentation/settings_viewmodel.dart';
+import '../core/statistics/statistics_service.dart';
+import '../core/statistics/achievement_service.dart';
+import '../core/registry/game_registry.dart';
 import 'router.dart';
 
 class PocketArcadeApp extends ConsumerWidget {
@@ -9,6 +12,12 @@ class PocketArcadeApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Khởi tạo các services lắng nghe sự kiện ngay tại startup
+    ref.watch(statisticsServiceProvider);
+    ref.watch(achievementServiceProvider);
+    // Eagerly initialize game registry so all modules are registered before first navigation
+    ref.watch(gameRegistryProvider);
+
     final settingsState = ref.watch(settingsViewModelProvider);
 
     final themeMode = settingsState.maybeWhen(

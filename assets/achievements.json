@@ -1,1 +1,114 @@
-[]
+[
+  {
+    "id": "first_steps",
+    "title": "Bước Chân Đầu Tiên",
+    "description": "Hoàn thành ván chơi đầu tiên trên Pocket Arcade",
+    "icon": "flag",
+    "gameId": null,
+    "condition": { "type": "total_games_played", "value": 1 }
+  },
+  {
+    "id": "explorer",
+    "title": "Nhà Thám Hiểm",
+    "description": "Chơi thử cả 2 game trong thư viện",
+    "icon": "compass",
+    "gameId": null,
+    "condition": { "type": "unique_games_played", "value": 2 }
+  },
+  {
+    "id": "dedicated_player",
+    "title": "Người Chơi Trung Thành",
+    "description": "Chơi tổng cộng 10 ván bất kỳ",
+    "icon": "star",
+    "gameId": null,
+    "condition": { "type": "total_games_played", "value": 10 }
+  },
+  {
+    "id": "marathoner",
+    "title": "Vận Động Viên Marathon",
+    "description": "Tổng thời gian chơi đạt 30 phút",
+    "icon": "clock",
+    "gameId": null,
+    "condition": { "type": "total_play_time_seconds", "value": 1800 }
+  },
+  {
+    "id": "on_fire",
+    "title": "Đang Bốc Cháy",
+    "description": "Chơi 3 ngày liên tiếp",
+    "icon": "flame",
+    "gameId": null,
+    "condition": { "type": "streak_days", "value": 3 }
+  },
+  {
+    "id": "snake_first_bite",
+    "title": "Miếng Cắn Đầu Tiên",
+    "description": "Ăn được mồi đầu tiên trong Retro Snake",
+    "icon": "apple",
+    "gameId": "snake",
+    "condition": { "type": "score_reached", "value": 10 }
+  },
+  {
+    "id": "snake_50",
+    "title": "Rắn Con Lớn Nhanh",
+    "description": "Đạt điểm số 50 trong Retro Snake",
+    "icon": "trending-up",
+    "gameId": "snake",
+    "condition": { "type": "score_reached", "value": 50 }
+  },
+  {
+    "id": "snake_100",
+    "title": "Trăm Điểm Đầu Tiên",
+    "description": "Đạt điểm số 100 trong Retro Snake",
+    "icon": "trophy",
+    "gameId": "snake",
+    "condition": { "type": "score_reached", "value": 100 }
+  },
+  {
+    "id": "snake_200",
+    "title": "Bậc Thầy Rắn Săn Mồi",
+    "description": "Đạt điểm số 200 trong Retro Snake",
+    "icon": "crown",
+    "gameId": "snake",
+    "condition": { "type": "score_reached", "value": 200 }
+  },
+  {
+    "id": "snake_played_10",
+    "title": "Người Bạn Của Rắn",
+    "description": "Chơi Retro Snake 10 ván",
+    "icon": "repeat",
+    "gameId": "snake",
+    "condition": { "type": "games_played", "value": 10 }
+  },
+  {
+    "id": "caro_first_win",
+    "title": "Chiến Thắng Đầu Tay",
+    "description": "Thắng ván Caro (Gomoku) đầu tiên",
+    "icon": "award",
+    "gameId": "caro",
+    "condition": { "type": "wins_reached", "value": 1 }
+  },
+  {
+    "id": "caro_5_wins",
+    "title": "Cao Thủ Cờ Caro",
+    "description": "Thắng 5 ván Caro (Gomoku)",
+    "icon": "medal",
+    "gameId": "caro",
+    "condition": { "type": "wins_reached", "value": 5 }
+  },
+  {
+    "id": "caro_10_wins",
+    "title": "Kỳ Vương Gomoku",
+    "description": "Thắng 10 ván Caro (Gomoku)",
+    "icon": "crown",
+    "gameId": "caro",
+    "condition": { "type": "wins_reached", "value": 10 }
+  },
+  {
+    "id": "caro_played_10",
+    "title": "Người Bạn Của Bàn Cờ",
+    "description": "Chơi Caro (Gomoku) 10 ván",
+    "icon": "repeat",
+    "gameId": "caro",
+    "condition": { "type": "games_played", "value": 10 }
+  }
+]

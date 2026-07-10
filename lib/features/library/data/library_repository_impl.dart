@@ -32,7 +32,16 @@ class LibraryRepositoryImpl implements LibraryRepository {
       isFavorite: _favorites.contains('caro'),
     );
 
-    return [snake, caro];
+    final sudoku = LibraryGame(
+      id: 'sudoku',
+      name: 'Sudoku',
+      icon: 'grid_on',
+      category: 'Puzzle',
+      publishState: GamePublishState.installed,
+      isFavorite: _favorites.contains('sudoku'),
+    );
+
+    return [snake, caro, sudoku];
   }
 
   @override

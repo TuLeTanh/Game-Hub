@@ -6,13 +6,14 @@ import '../features/home/presentation/home_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/statistics/presentation/statistics_screen.dart';
+import '../features/achievement/presentation/achievement_screen.dart';
 import 'game_launcher_screen.dart';
 
-final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
 
 final goRouter = GoRouter(
-  navigatorKey: _rootNavigatorKey,
+  navigatorKey: rootNavigatorKey,
   initialLocation: '/home',
   routes: [
     ShellRoute(
@@ -34,6 +35,10 @@ final goRouter = GoRouter(
           builder: (context, state) => const StatisticsScreen(),
         ),
         GoRoute(
+          path: '/achievements',
+          builder: (context, state) => const AchievementScreen(),
+        ),
+        GoRoute(
           path: '/settings',
           builder: (context, state) => const SettingsScreen(),
         ),
@@ -41,7 +46,7 @@ final goRouter = GoRouter(
     ),
     // Chi tiết chơi game (Nằm ngoài ShellRoute để ẩn đi Bottom Tab Bar)
     GoRoute(
-      parentNavigatorKey: _rootNavigatorKey,
+      parentNavigatorKey: rootNavigatorKey,
       path: '/game/:gameId',
       builder: (context, state) {
         final gameId = state.pathParameters['gameId'] ?? 'unknown';
@@ -71,8 +76,10 @@ class MainTabScaffold extends StatelessWidget {
       selectedIndex = 1;
     } else if (location.startsWith('/statistics')) {
       selectedIndex = 2;
-    } else if (location.startsWith('/settings')) {
+    } else if (location.startsWith('/achievements')) {
       selectedIndex = 3;
+    } else if (location.startsWith('/settings')) {
+      selectedIndex = 4;
     }
 
     return Scaffold(
@@ -91,6 +98,9 @@ class MainTabScaffold extends StatelessWidget {
               context.go('/statistics');
               break;
             case 3:
+              context.go('/achievements');
+              break;
+            case 4:
               context.go('/settings');
               break;
           }
@@ -112,6 +122,11 @@ class MainTabScaffold extends StatelessWidget {
             icon: Icon(Icons.bar_chart_outlined),
             selectedIcon: Icon(Icons.bar_chart),
             label: 'Stats',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.emoji_events_outlined),
+            selectedIcon: Icon(Icons.emoji_events),
+            label: 'Achievements',
           ),
           NavigationDestination(
             icon: Icon(Icons.settings_outlined),

@@ -17,6 +17,7 @@ class HomeRepositoryImpl implements HomeRepository {
   final Map<String, (String, String)> _gameMetadata = const {
     'snake': ('Retro Snake', 'gamecontroller'),
     'caro': ('Caro (Gomoku)', 'grid'),
+    'sudoku': ('Sudoku', 'grid_on'),
   };
 
   HomeRepositoryImpl(this.saveRepository);

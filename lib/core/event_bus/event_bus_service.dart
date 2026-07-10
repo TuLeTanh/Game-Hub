@@ -10,12 +10,14 @@ class GameFinishedEvent extends AppEvent {
   final int score;
   final Duration duration;
   final DateTime finishedAt;
+  final String? result; // 'win' | 'loss' | 'draw'
 
   const GameFinishedEvent({
     required this.gameId,
     required this.score,
     required this.duration,
     required this.finishedAt,
+    this.result,
   });
 }
 

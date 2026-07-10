@@ -16,13 +16,40 @@ final statisticsServiceProvider = Provider<StatisticsService>((ref) {
   return service;
 });
 
-final statisticsStateProvider = FutureProvider<GlobalAndGameStats>((ref) async {
-  print('DEBUG: statisticsStateProvider loading data...');
+final statisticsStateProvider = StreamProvider<GlobalAndGameStats>((ref) {
+  print('DEBUG: statisticsStateProvider stream starting...');
   final service = ref.watch(statisticsServiceProvider);
   final registry = ref.read(gameRegistryProvider);
-  final data = await service.getGlobalAndGameStats(registry);
-  print('DEBUG: statisticsStateProvider loaded: totalGames=${data.totalGamesPlayed}, favorite=${data.favoriteGame}, currentStreak=${data.currentStreak}');
-  return data;
+  final db = service.db;
+
+  final controller = StreamController<GlobalAndGameStats>();
+
+  Future<void> updateStats() async {
+    try {
+      final stats = await service.getGlobalAndGameStats(registry);
+      print('DEBUG: statisticsStateProvider stream emitting data. totalGames=${stats.totalGamesPlayed}');
+      if (!controller.isClosed) {
+        controller.add(stats);
+      }
+    } catch (e) {
+      if (!controller.isClosed) {
+        controller.addError(e);
+      }
+    }
+  }
+
+  final statsSubscription = db.select(db.statistics).watch().listen((_) => updateStats());
+  final settingsSubscription = db.select(db.settings).watch().listen((_) => updateStats());
+
+  updateStats();
+
+  ref.onDispose(() {
+    statsSubscription.cancel();
+    settingsSubscription.cancel();
+    controller.close();
+  });
+
+  return controller.stream;
 });
 
 class StatisticsService {
@@ -139,10 +166,14 @@ class StatisticsService {
     // Cập nhật streak ngày chơi liên tiếp
     await _updateStreak(event.finishedAt);
 
-    // Invalidate state provider để kích hoạt cập nhật UI realtime ở frame tiếp theo (tránh CircularDependencyError)
-    Future.microtask(() {
-      _ref.invalidate(statisticsStateProvider);
-    });
+    // Cập nhật số trận thắng (wins) nếu thắng
+    if (event.result == 'win') {
+      final winsKey = 'statistics_wins_${event.gameId}';
+      final currentWinsStr = await _getSetting(winsKey);
+      final currentWins = int.tryParse(currentWinsStr ?? '') ?? 0;
+      await _setSetting(winsKey, (currentWins + 1).toString());
+      print('DEBUG: Wins updated for ${event.gameId}. New total wins: ${currentWins + 1}');
+    }
   }
 
   Future<void> _updateStreak(DateTime finishedAt) async {

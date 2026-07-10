@@ -20,9 +20,12 @@ class GameLauncherScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final registry = ref.watch(gameRegistryProvider);
+    final allIds = registry.allGames.map((g) => g.gameId).toList();
+    print('DEBUG GameLauncher: looking up gameId="$gameId", registered=${allIds}');
     final game = registry.getGame(gameId);
 
     if (game == null) {
+      print('DEBUG GameLauncher: GAME NOT FOUND! gameId="$gameId" not in $allIds');
       return Scaffold(
         body: Center(
           child: Text('Game $gameId not found!'),

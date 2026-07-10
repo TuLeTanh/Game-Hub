@@ -115,6 +115,7 @@ class SnakeViewModel extends _$SnakeViewModel {
         score: _useCase.state.score,
         duration: duration,
         finishedAt: DateTime.now(),
+        result: 'loss',
       ),
     );
 

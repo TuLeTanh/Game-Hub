@@ -6,7 +6,7 @@ part of 'snake_viewmodel.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$snakeViewModelHash() => r'5a170d8c5df7c0c65954f9c78b980e7c32e0dd95';
+String _$snakeViewModelHash() => r'37eaafce88468a6aea7c8b49ab4105d1c77f0dea';
 
 /// Copied from Dart SDK
 class _SystemHash {
