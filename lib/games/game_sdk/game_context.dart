@@ -1,12 +1,14 @@
 import '../../core/event_bus/event_bus_service.dart';
 import '../../core/statistics/statistics_service.dart';
 import '../../core/storage/save_repository.dart';
+import '../../core/audio/audio_service.dart';
+import '../../core/haptic/haptic_service.dart';
 
 class GameContext {
   final String gameId;
   final StatisticsService statistics;
-  final Object audio;  // Placeholder dịch vụ âm thanh
-  final Object haptic; // Placeholder dịch vụ phản hồi rung
+  final AudioService audio;
+  final HapticService haptic;
   final EventBusService eventBus;
   final SaveRepository storage;
 

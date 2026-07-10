@@ -4,9 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/event_bus/event_bus_service.dart';
 import '../core/registry/game_registry.dart';
 import '../core/statistics/statistics_service.dart';
-import '../core/storage/save_repository.dart';
 import '../infrastructure/database/save_repository_impl.dart';
 import '../games/game_sdk/game_context.dart';
+import '../core/audio/audio_service.dart';
+import '../core/haptic/haptic_service.dart';
 
 class GameLauncherScreen extends ConsumerWidget {
   final String gameId;
@@ -33,8 +34,8 @@ class GameLauncherScreen extends ConsumerWidget {
     final gameContext = GameContext(
       gameId: gameId,
       statistics: ref.watch(statisticsServiceProvider),
-      audio: Object(),  // Placeholder Mocked Audio
-      haptic: Object(), // Placeholder Mocked Haptic
+      audio: ref.watch(audioServiceProvider),
+      haptic: ref.watch(hapticServiceProvider),
       eventBus: ref.watch(eventBusProvider),
       storage: ref.watch(saveRepositoryProvider),
     );

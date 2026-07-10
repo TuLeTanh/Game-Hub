@@ -6,6 +6,7 @@ import '../../../core/theme/design_tokens.dart';
 import '../../game_sdk/game_context.dart';
 import '../domain/entities/snake_state.dart';
 import 'snake_viewmodel.dart';
+import '../../../core/audio/audio_service.dart';
 
 class SnakeGameScreen extends ConsumerWidget {
   final GameContext context;
@@ -124,6 +125,7 @@ class SnakeGameScreen extends ConsumerWidget {
                                     const SizedBox(height: Spacing.md),
                                     ElevatedButton(
                                       onPressed: () {
+                                        this.context.audio.play(SoundEffect.tap);
                                         notifier.restartGame();
                                       },
                                       child: const Text('Try Again'),
@@ -151,6 +153,7 @@ class SnakeGameScreen extends ConsumerWidget {
                     if (!gameState.isPlaying)
                       ElevatedButton.icon(
                         onPressed: () {
+                          this.context.audio.play(SoundEffect.tap);
                           notifier.startGame();
                         },
                         icon: const Icon(Icons.play_arrow),
@@ -159,6 +162,7 @@ class SnakeGameScreen extends ConsumerWidget {
                     else
                       OutlinedButton.icon(
                         onPressed: () {
+                          this.context.audio.play(SoundEffect.tap);
                           notifier.pauseGame();
                         },
                         icon: const Icon(Icons.pause),
@@ -172,6 +176,7 @@ class SnakeGameScreen extends ConsumerWidget {
                   const Spacer(),
                   TextButton(
                     onPressed: () {
+                      this.context.audio.play(SoundEffect.tap);
                       notifier.restartGame();
                     },
                     child: Text(
@@ -181,6 +186,7 @@ class SnakeGameScreen extends ConsumerWidget {
                   ),
                   TextButton(
                     onPressed: () {
+                      this.context.audio.play(SoundEffect.tap);
                       notifier.pauseGame();
                       GoRouter.of(context).pop();
                     },

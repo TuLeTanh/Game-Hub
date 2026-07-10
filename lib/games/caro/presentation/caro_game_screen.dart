@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/design_tokens.dart';
 import '../../game_sdk/game_context.dart';
-import '../../snake/domain/entities/snake_state.dart';
 import '../domain/entities/caro_state.dart';
 import 'caro_viewmodel.dart';
+import '../../../core/audio/audio_service.dart';
 
 class CaroGameScreen extends ConsumerStatefulWidget {
   final GameContext context;
@@ -149,6 +149,7 @@ class _CaroGameScreenState extends ConsumerState<CaroGameScreen> {
                 children: [
                   ElevatedButton.icon(
                     onPressed: () {
+                      widget.context.audio.play(SoundEffect.tap);
                       notifier.restartGame();
                     },
                     icon: const Icon(Icons.refresh),
@@ -161,6 +162,7 @@ class _CaroGameScreenState extends ConsumerState<CaroGameScreen> {
                   ),
                   OutlinedButton.icon(
                     onPressed: () {
+                      widget.context.audio.play(SoundEffect.tap);
                       notifier.pauseGame();
                       GoRouter.of(context).pop();
                     },

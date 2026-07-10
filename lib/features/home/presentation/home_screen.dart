@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/design_tokens.dart';
 import 'home_viewmodel.dart';
+import '../../../core/audio/audio_service.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -116,6 +117,7 @@ class HomeScreen extends ConsumerWidget {
                                 ),
                                 ElevatedButton(
                                   onPressed: () async {
+                                    ref.read(audioServiceProvider).play(SoundEffect.tap);
                                     await context.push('/game/${game.id}');
                                     ref.read(homeViewModelProvider.notifier).refresh();
                                   },

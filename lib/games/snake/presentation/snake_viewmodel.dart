@@ -5,6 +5,7 @@ import '../../../core/event_bus/event_bus_service.dart';
 import '../../game_sdk/game_context.dart';
 import '../domain/entities/snake_state.dart';
 import '../domain/usecases/play_snake_usecase.dart';
+import '../../../core/audio/audio_service.dart';
 
 part 'snake_viewmodel.g.dart';
 
@@ -81,6 +82,11 @@ class SnakeViewModel extends _$SnakeViewModel {
     final ateFood = _useCase.step();
     state = _useCase.state.copyWith(isPlaying: _timer != null);
 
+    if (ateFood) {
+      _context.audio.play(SoundEffect.eat);
+      _context.haptic.lightImpact();
+    }
+
     // Nhận diện rắn chết
     if (!_useCase.state.snake.isAlive) {
       _handleGameOver();
@@ -97,6 +103,9 @@ class SnakeViewModel extends _$SnakeViewModel {
     }
 
     final duration = Duration(milliseconds: (_accumulatedDurationSeconds * 1000).toInt());
+
+    // Phát âm thanh Game Over
+    _context.audio.play(SoundEffect.gameOver);
 
     // 1. Phát sự kiện kết thúc ván đấu qua Event Bus để platform lưu trữ thống kê
     _context.eventBus.fire(

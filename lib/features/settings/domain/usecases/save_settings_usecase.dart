@@ -6,7 +6,7 @@ import '../repositories/settings_repository.dart';
 
 final saveSettingsUseCaseProvider = Provider<SaveSettingsUseCase>((ref) {
   final repo = ref.watch(settingsRepositoryProvider);
-  return SaveSettingsUseCase(ref.read(settingsRepositoryProvider));
+  return SaveSettingsUseCase(repo);
 });
 
 class SaveSettingsUseCase {

@@ -4,6 +4,7 @@ import '../../../core/event_bus/event_bus_service.dart';
 import '../../game_sdk/game_context.dart';
 import '../domain/entities/caro_state.dart';
 import '../domain/usecases/play_caro_usecase.dart';
+import '../../../core/audio/audio_service.dart';
 
 part 'caro_viewmodel.g.dart';
 
@@ -38,12 +39,17 @@ class CaroViewModel extends _$CaroViewModel {
     if (_useCase.state.winner != null) return;
 
     final finished = _useCase.placePiece(x, y);
+    _context.audio.play(SoundEffect.placePiece);
+
     state = _useCase.state;
 
     if (!finished) {
       // Auto Save ván cờ sau mỗi nước đi
       _context.storage.saveGameState(_context.gameId, _useCase.state.toJson());
     } else {
+      if (state.winner != 'draw') {
+        _context.audio.play(SoundEffect.win);
+      }
       _handleGameOver();
     }
   }

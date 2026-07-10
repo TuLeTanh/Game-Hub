@@ -43,7 +43,7 @@ void main() {
 
   test('Fetch recent states returns in desc order by date', () async {
     await repository.saveGameState('game1', {'score': 10});
-    await Future.delayed(const Duration(milliseconds: 100));
+    await Future.delayed(const Duration(seconds: 1));
     await repository.saveGameState('game2', {'score': 20});
 
     final records = await repository.fetchRecentStates(2);
